@@ -23,7 +23,7 @@ router.post("/", async(req, res) => {
         });
     
          // throws if the signature is wrong or the body was tampered with; only then do we trust evt.
-        const evt = await verifyWebhook(request, { signingSecret });
+        const evt = await verifyWebhook(request, { signinSecret });
     
          if (evt.type === "user.created" || evt.type === "user.updated")
          {
@@ -39,15 +39,15 @@ router.post("/", async(req, res) => {
                 { clerkId: u.id, email, fullName, profilePic: u.image_url },
                 { new: true, upsert: true, setDefaultsOnInsert: true },
             );
+        }
     
-            if(evt.type == "user.deleted")
-            {
-                if(evt.data.id) await User.findOneAndDelete({clerkId: evt.data.id});
-            }
+        if(evt.type == "user.deleted")
+        {
+            if(evt.data.id) await User.findOneAndDelete({clerkId: evt.data.id});
+        }
     
-    
-            res.status(200).json({ received: true });
-         }
+        res.status(200).json({ received: true });
+         
     } catch (error) {
          console.error("Error in Clerk webhook:", error);
         res.status(400).json({ message: "Webhook verification failed" });
