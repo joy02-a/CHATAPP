@@ -5,6 +5,7 @@ import fs from "fs"
 import path from "path"
 
 import { connectDB } from "./lib/db.js";
+import job from "./lib/cron.js";
 
 import { clerkMiddleware } from '@clerk/express';
 
@@ -43,4 +44,9 @@ if(fs.existsSync(publicDir))
 app.listen(PORT, () => {
     connectDB();
     console.log("Server is up running on PORT:", PORT);
+
+    if(process.env.NODE_ENV == "production")
+    {
+        job.start();
+    }
 });
