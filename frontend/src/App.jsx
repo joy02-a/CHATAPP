@@ -11,6 +11,7 @@ import {Toaster} from "react-hot-toast";
 
 
 function App() {
+  "use no memo";
 
   const {isSignedIn, isLoaded} = useAuth();
 
@@ -19,15 +20,14 @@ function App() {
   const isCheckingAuth = UseAuthStore((state) => state.isCheckingAuth);
 
 
+  useEffect(() => {
+    if(!isLoaded) return;
 
-  // useEffect(() => {
-  //   if(!isLoaded) return;
-
-  //   if(isSignedIn) checkAuth();
-  //   else clearAuth();
+    if(isSignedIn) checkAuth();
+    else clearAuth();
 
 
-  // }, [checkAuth, clearAuth, isLoaded, isSignedIn]);
+  }, [checkAuth, clearAuth, isLoaded, isSignedIn]);
 
   
 
