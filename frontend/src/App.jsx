@@ -1,5 +1,3 @@
-// import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/react'
-// import { Button } from '@heroui/react';
 import { WallpaperProvider } from "./context/WallpaperContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import {Navigate, Route, Routes} from "react-router";
@@ -24,7 +22,7 @@ function App() {
   useEffect(() => {
     if(!isLoaded) return;
 
-    if(!isSignedIn) checkAuth();
+    if(isSignedIn) checkAuth();
     else clearAuth();
 
 
