@@ -7,7 +7,7 @@ import ChatPage from './pages/ChatPage';
 import AuthPage from './pages/AuthPage';
 import { useAuth } from '@clerk/react';
 import PageLoader from './components/PageLoader';
-import { useAuthStore } from './store/UseAuthStore';
+import { useAuthStore } from './store/UseAuthStore.js';
 import { useEffect } from 'react';
 import {Toaster} from "react-hot-toast";
 
