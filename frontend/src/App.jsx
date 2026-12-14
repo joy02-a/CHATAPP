@@ -14,19 +14,21 @@ function App() {
 
   const {isSignedIn, isLoaded} = useAuth();
 
-  // const {checkAuth,isCheckingAuth, clearAuth} = useAuthStore();
   const clearAuth = UseAuthStore((state) => state.clearAuth);
   const checkAuth = UseAuthStore((state) => state.checkAuth);
   const isCheckingAuth = UseAuthStore((state) => state.isCheckingAuth);
 
-  useEffect(() => {
-    if(!isLoaded) return;
-
-    if(isSignedIn) checkAuth();
-    else clearAuth();
 
 
-  }, [checkAuth, clearAuth, isLoaded, isSignedIn])
+  // useEffect(() => {
+  //   if(!isLoaded) return;
+
+  //   if(isSignedIn) checkAuth();
+  //   else clearAuth();
+
+
+  // }, [checkAuth, clearAuth, isLoaded, isSignedIn]);
+
   
 
   if(!isLoaded || (isSignedIn && isCheckingAuth)) return <PageLoader />
@@ -46,3 +48,6 @@ function App() {
 }
 
 export default App
+
+
+

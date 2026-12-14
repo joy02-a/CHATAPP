@@ -37,7 +37,7 @@ export const UseAuthStore = create((set, get) => ({
 
 
         connectSocket : (user) => {
-            if(!user || get().socket ?.connected) return;
+            if(!user || get().socket?.connected) return;
 
             const socket = io(BASE_URL, {query:{userId:user._id}});
 
