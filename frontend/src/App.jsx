@@ -7,7 +7,7 @@ import ChatPage from './pages/ChatPage';
 import AuthPage from './pages/AuthPage';
 import { useAuth } from '@clerk/react';
 import PageLoader from './components/PageLoader';
-import { useAuthStore } from './store/UseAuthStore.js';
+import { UseAuthStore } from './store/UseAuthStore.js';
 import { useEffect } from 'react';
 import {Toaster} from "react-hot-toast";
 
@@ -17,9 +17,9 @@ function App() {
   const {isSignedIn, isLoaded} = useAuth();
 
   // const {checkAuth,isCheckingAuth, clearAuth} = useAuthStore();
-  const clearAuth = useAuthStore((state) => state.clearAuth);
-  const checkAuth = useAuthStore((state) => state.checkAuth);
-  const isCheckingAuth = useAuthStore((state) => state.isCheckingAuth);
+  const clearAuth = UseAuthStore((state) => state.clearAuth);
+  const checkAuth = UseAuthStore((state) => state.checkAuth);
+  const isCheckingAuth = UseAuthStore((state) => state.isCheckingAuth);
 
   useEffect(() => {
     if(!isLoaded) return;
