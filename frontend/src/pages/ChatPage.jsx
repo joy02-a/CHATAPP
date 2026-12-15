@@ -18,7 +18,7 @@ function ChatPage() {
   const subscribeToMessages = UseChatStore((state) => state.subscribeToMessages);
   const unsubscribeFromMessages = UseChatStore((state) => state.unsubscribeFromMessages);
 
-   const { activeConversation, activeConversationId, isLargeScreen }=useSelectedConversation();
+   const { activeConversation, activeConversationId, isLargeScreen } = useSelectedConversation();
 
   useEffect(() => {
     getUsers();
