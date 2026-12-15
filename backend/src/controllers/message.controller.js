@@ -1,7 +1,7 @@
 import User from "../models/user.model.js";
 import Message from "../models/message.model.js";
 import {hasImageKitConfig,  uploadChatMedia } from "../lib/imagekit.js";
-import { getReceiverSocketId } from "../lib/socket.js";
+import { getReceiverSocketId, io } from "../lib/socket.js";
 
 export async function getUserForSidebar(req, res) {
     
@@ -80,7 +80,7 @@ export async function getMessages(req, res) {
     }
 }
 
-export async function sendMessage(params) {
+export async function sendMessage(req, res) {
     try {
         
         const {text} = req.body;
