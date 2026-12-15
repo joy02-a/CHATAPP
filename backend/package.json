@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "build": "rimraf dist && node -e \"require('fs').cpSync('src', 'dist', {recursive:true})\"",
-    "dev": "node --watch src/index.js"
+    "dev": "node --watch src/index.js",
+    "db:seed":"node src/seeds/user.seed.js"
   },
   "keywords": [],
   "author": "",
