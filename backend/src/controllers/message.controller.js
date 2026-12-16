@@ -2,6 +2,7 @@ import User from "../models/user.model.js";
 import Message from "../models/message.model.js";
 import {hasImageKitConfig,  uploadChatMedia } from "../lib/imagekit.js";
 import { getReceiverSocketId, io } from "../lib/socket.js";
+import mongoose from "mongoose";
 
 export async function getUserForSidebar(req, res) {
     
@@ -23,8 +24,11 @@ export async function getUserForSidebar(req, res) {
 
 export async function getConversationsForSidebar(req, res) {
     try {
+        if (!req.user?._id) {
+            return res.status(401).json({ message: "Unauthorized" });
+        }
         
-        const loggedInUserId = req.user._id;
+        const loggedInUserId = new mongoose.Types.ObjectId(req.user._id);
 
         const conversations =  await Message.aggregate([
                 // 1. Keep only the messages I sent or received.
@@ -41,6 +45,8 @@ export async function getConversationsForSidebar(req, res) {
                 { $sort: { lastMessageAt: -1 } },
                 // 4. Look up each partner's user profile (comes back as an array).
                 { $lookup: { from: "users", localField: "_id", foreignField: "_id", as: "user" } },
+                // 5. Skip partners missing from `users` so $replaceRoot never sees MISSING.
+                { $match: { "user.0": { $exists: true } } },
                 // 5. Pull that profile out of the array and make it the document.
                 { $replaceRoot: { newRoot: { $first: "$user" } } },
                 // 6. Hide the private clerkId field from the result.
